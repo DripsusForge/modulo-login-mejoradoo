@@ -1,0 +1,79 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Recuperar contraseña</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+    <div class="contenedor">
+
+        <div class="logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm1 15h-2v-2h2v2zm0-4h-2V7h2v6z"/>
+            </svg>
+        </div>
+
+        <h1>Recuperar contraseña</h1>
+        <p class="subtitulo">Ingresa tu correo y te enviaremos un enlace para restablecer tu contraseña</p>
+
+        <div id="mensaje" class="mensaje"></div>
+
+        <form id="formRecuperar">
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" name="email" placeholder="correo@ejemplo.com" required autocomplete="email">
+            </div>
+
+            <button type="submit">Enviar enlace</button>
+        </form>
+
+        <p class="pie-pagina">
+            ¿Recordaste tu contraseña? <a href="index.html">Inicia sesión</a>
+        </p>
+    </div>
+
+    <script src="./assets/js/constantes.js"></script>
+    <script>
+        const form = document.getElementById('formRecuperar');
+        const mensaje = document.getElementById('mensaje');
+
+        form.addEventListener('submit', async (e) => {
+            e.preventDefault();
+            const email = form.email.value;
+            const btn = form.querySelector('button[type="submit"]');
+
+            btn.disabled = true;
+            btn.textContent = 'Enviando...';
+            mensaje.className = 'mensaje';
+            mensaje.textContent = '';
+
+            try {
+                const res = await fetch(`${API_URL}/forgot-password`, {
+                    method: 'POST',
+                    headers: { 'Content-Type': 'application/json' },
+                    body: JSON.stringify({ email })
+                });
+
+                const data = await res.json();
+
+                if (res.ok) {
+                    mensaje.className = 'mensaje exito';
+                    mensaje.textContent = data.message;
+                    form.reset();
+                } else {
+                    mensaje.className = 'mensaje error';
+                    mensaje.textContent = data.message;
+                }
+            } catch (err) {
+                mensaje.className = 'mensaje error';
+                mensaje.textContent = 'Error de conexión con el servidor';
+            } finally {
+                btn.disabled = false;
+                btn.textContent = 'Enviar enlace';
+            }
+        });
+    </script>
+</body>
+</html>

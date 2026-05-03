@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Mi Perfil</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+
+    <div class="contenedor perfil-contenedor">
+
+        <div class="perfil-header">
+            <div class="avatar">👤</div>
+            <div>
+                <h2 id="nombreCompleto">Cargando...</h2>
+                <span class="badge" id="rol">—</span>
+            </div>
+            <button id="btnLogout" class="btn-logout">Cerrar sesión</button>
+        </div>
+
+        <div id="mensaje" class="mensaje" style="display:none;"></div>
+
+        <h3 class="seccion-titulo">Información personal</h3>
+        <div class="perfil-grid">
+            <div class="perfil-item">
+                <span class="label">Correo</span>
+                <span id="email">—</span>
+            </div>
+            <div class="perfil-item">
+                <span class="label">Documento</span>
+                <span id="documento">—</span>
+            </div>
+            <div class="perfil-item">
+                <span class="label">Teléfono</span>
+                <span id="telefono">—</span>
+            </div>
+            <div class="perfil-item">
+                <span class="label">Dirección</span>
+                <span id="direccion">—</span>
+            </div>
+            <div class="perfil-item">
+                <span class="label">Ubicación</span>
+                <span id="ubicacion">—</span>
+            </div>
+            <div class="perfil-item">
+                <span class="label">Fecha de nacimiento</span>
+                <span id="fechaNacimiento">—</span>
+            </div>
+            <div class="perfil-item">
+                <span class="label">Miembro desde</span>
+                <span id="miembroDesde">—</span>
+            </div>
+        </div>
+
+        <h3 class="seccion-titulo">Editar información</h3>
+        <form id="formEditar">
+
+            <label>Tipo de documento</label>
+            <select id="edit-type-document">
+                <option value="">— Selecciona —</option>
+                <option value="CC">CC - Cédula de Ciudadanía</option>
+                <option value="TI">TI - Tarjeta de Identidad</option>
+                <option value="PS">PS - Pasaporte</option>
+                <option value="PPT">PPT - Permiso de Permanencia</option>
+                <option value="DNI">DNI</option>
+            </select>
+
+            <label>Número de documento</label>
+            <input type="text" id="edit-document" placeholder="Ej: 1234567890">
+
+            <label>Fecha de nacimiento</label>
+            <input type="date" id="edit-born">
+
+            <label>Teléfono</label>
+            <input type="text" id="edit-phone" placeholder="Ej: 300 123 4567">
+
+            <label>Dirección</label>
+            <input type="text" id="edit-address" placeholder="Tu dirección">
+
+            <label>Departamento</label>
+            <input type="text" id="edit-departamento" placeholder="Ej: Antioquia">
+
+            <label>Ciudad</label>
+            <input type="text" id="edit-ciudad" placeholder="Ej: Medellín">
+
+            <button type="submit">Guardar cambios</button>
+        </form>
+
+    </div>
+
+    <script src="./assets/js/constantes.js"></script>
+    <script src="./assets/js/perfil.js"></script>
+
+</body>
+</html>

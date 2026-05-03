@@ -1,0 +1,57 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Iniciar Sesión</title>
+    <link rel="stylesheet" href="./assets/css/style.css">
+</head>
+<body>
+    <div class="contenedor">
+
+        <div class="logo">
+            <svg viewBox="0 0 24 24" xmlns="http://www.w3.org/2000/svg">
+                <path d="M12 2C6.48 2 2 6.48 2 12s4.48 10 10 10 10-4.48 10-10S17.52 2 12 2zm-1 14H9V8h2v8zm4 0h-2V8h2v8z"/>
+            </svg>
+        </div>
+
+        <h1>Bienvenido</h1>
+        <p class="subtitulo">Ingresa tus datos para continuar</p>
+
+        <div id="mensaje" class="mensaje"></div>
+
+        <form id="formLogin">
+            <div class="form-group">
+                <label>Correo electrónico</label>
+                <input type="email" name="email" placeholder="correo@ejemplo.com" required autocomplete="email">
+            </div>
+
+            <div class="form-group">
+                <label>Contraseña</label>
+                <div class="password-wrap">
+                    <input type="password" name="password" placeholder="Tu contraseña" required autocomplete="current-password">
+                    <button type="button" class="toggle-pass" aria-label="Mostrar contraseña">
+                        <svg id="eyeIcon" xmlns="http://www.w3.org/2000/svg" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round">
+                            <path d="M1 12s4-8 11-8 11 8 11 8-4 8-11 8-11-8-11-8z"/>
+                            <circle cx="12" cy="12" r="3"/>
+                        </svg>
+                    </button>
+                </div>
+            </div>
+
+            <div style="text-align: right; margin-top: -8px; margin-bottom: 16px;">
+                <a href="recuperar.html" style="color: var(--text-muted); font-size: 0.82rem; text-decoration: none;">¿Olvidaste tu contraseña?</a>
+            </div>
+
+            <button type="submit">Entrar</button>
+        </form>
+
+        <p class="pie-pagina">
+            ¿No tienes cuenta? <a href="registro.html">Regístrate aquí</a>
+        </p>
+    </div>
+
+    <script src="./assets/js/constantes.js"></script>
+    <script src="./assets/js/login.js"></script>
+</body>
+</html>
